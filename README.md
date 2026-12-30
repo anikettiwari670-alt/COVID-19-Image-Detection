@@ -42,7 +42,7 @@ The notebook documents 251 images loaded for the experiment. It reads images fro
 
 The notebook (`CNN_Mini_Project.ipynb`) covers the following workflow:
 
-1. Download and extract the Kaggle dataset in Google Colab.
+1. Configure Kaggle CLI credentials locally, then run the notebook download and extraction cells. The notebook uses a repository-relative `data/` directory and no longer requires Google Drive or Colab.
 2. Load the three image classes and resize images to 128 × 128 pixels.
 3. Normalize pixel values to the range [0, 1].
 4. Encode class labels for multiclass classification.
@@ -156,7 +156,7 @@ Open the local URL shown in the terminal, usually `http://localhost:8501`.
 - **Pandas** — tabular result handling in the notebook
 - **Scikit-learn** — data splitting, label encoding, class weights, and evaluation metrics
 - **Streamlit** — interactive web application
-- **Google Colab / Kaggle** — notebook execution and dataset access
+- **Jupyter / Kaggle CLI** — notebook execution and dataset download
 
 ## Limitations and Responsible Use
 
