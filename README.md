@@ -24,9 +24,11 @@ The Basic CNN was selected as the deployed model based on the model-comparison w
 
 ## Dataset
 
-The notebook downloads the **COVID-19 Image Dataset** from Kaggle:
+The notebook can download the **COVID-19 Image Dataset** from Kaggle using the Kaggle CLI:
 
 [ pranavraikokte/covid19-image-dataset ](https://www.kaggle.com/datasets/pranavraikokte/covid19-image-dataset)
+
+Configure Kaggle credentials locally (for example, in `~/.kaggle/kaggle.json`) and never commit API credentials. The notebook extracts the archive under the ignored `data/` directory and saves the trained model in the repository root for `app.py`.
 
 The three classes used by the project are:
 
