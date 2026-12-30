@@ -13,3 +13,5 @@ matplotlib
 seaborn
 jupyter
 ipykernel
+keras-tuner
+kaggle
