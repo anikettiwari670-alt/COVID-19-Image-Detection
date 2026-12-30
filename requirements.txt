@@ -1,5 +1,15 @@
+# TensorFlow 2.16 requires NumPy below 2
 tensorflow-cpu==2.16.2
+numpy<2
+
+# Streamlit image-classification application
 streamlit
-numpy
 opencv-python-headless
 Pillow
+
+# Notebook development and evaluation
+scikit-learn
+matplotlib
+seaborn
+jupyter
+ipykernel
