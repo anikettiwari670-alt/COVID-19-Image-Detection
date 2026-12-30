@@ -39,3 +39,8 @@ desktop.ini
 
 # Streamlit local state
 .streamlit/config.local.toml
+
+# Downloaded training data and Kaggle credentials
+/data/
+kaggle.json
+*.zip
