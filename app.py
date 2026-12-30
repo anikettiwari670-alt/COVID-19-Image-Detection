@@ -1,8 +1,12 @@
 import streamlit as st
 import numpy as np
 import cv2
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
+from pathlib import Path
 from tensorflow.keras.models import load_model
+
+APP_DIR = Path(__file__).resolve().parent
+MODEL_PATH = APP_DIR / "COVID-19_best_model.keras"
 
 # ── Page config ────────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -19,9 +23,16 @@ CLASS_COLORS = {"Covid": "🔴", "Normal": "🟢", "Viral Pneumonia": "🟡"}
 # ── Load model ─────────────────────────────────────────────────────────────────
 @st.cache_resource
 def load_best_model():
-    return load_model("COVID-19_best_model.keras")
+    if not MODEL_PATH.is_file():
+        raise FileNotFoundError(f"Model file not found: {MODEL_PATH}")
+    return load_model(MODEL_PATH)
 
-model = load_best_model()
+try:
+    model = load_best_model()
+except Exception as exc:
+    st.error("The trained image-classification model could not be loaded.")
+    st.exception(exc)
+    st.stop()
 
 # ── Sidebar ────────────────────────────────────────────────────────────────────
 with st.sidebar:
@@ -55,8 +66,12 @@ if uploaded_file is not None:
     col1, col2 = st.columns([1, 1])
     with col1:
         st.subheader("Uploaded X-Ray")
-        image = Image.open(uploaded_file).convert("RGB")
-        st.image(image, use_column_width=True)
+        try:
+            image = Image.open(uploaded_file).convert("RGB")
+        except (UnidentifiedImageError, OSError) as exc:
+            st.error(f"Could not read the uploaded image: {exc}")
+            st.stop()
+        st.image(image, use_container_width=True)
 
     # ── Preprocess (same as notebook) ─────────────────────────────────────────
     img_array = np.array(image)                              # PIL → numpy array(RGB)
